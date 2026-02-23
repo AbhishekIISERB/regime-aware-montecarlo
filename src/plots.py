@@ -45,3 +45,10 @@ def plot_percentile_band(paths):
     plt.legend()
     plt.tight_layout()
     plt.show()
+
+
+def plot_garch_vol(cond_vol):
+    plt.figure(figsize=(10,5))
+    plt.plot(cond_vol)
+    plt.title("GARCH(1,1) Conditional Volatility")
+    plt.show()

@@ -3,7 +3,8 @@ from src.data_loader import load_data
 from src.statistics import compute_annual_stats, rolling_volatility
 from src.gbm import simulate_gbm
 from src.risk import compute_var_es
-from src.plots import plot_price, plot_rolling_vol, plot_monte_carlo, plot_percentile_band
+from src.plots import plot_price, plot_rolling_vol, plot_monte_carlo, plot_percentile_band,plot_garch_vol
+from src.garch_model import fit_garch
 
 
 def main():
@@ -65,7 +66,16 @@ def main():
     plot_rolling_vol(vol)
     plot_monte_carlo(paths)
     plot_percentile_band(paths)
+    
 
+    garch_results = fit_garch(data['log_return'])
+
+    print("\n===== GARCH Parameters =====")
+    print("Omega:", garch_results["omega"])
+    print("Alpha:", garch_results["alpha"])
+    print("Beta:", garch_results["beta"])
+    print("Alpha + Beta:", garch_results["alpha"] + garch_results["beta"])
+    plot_garch_vol(garch_results["conditional_vol"])
 
 if __name__ == "__main__":
     main()
